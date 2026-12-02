@@ -1,0 +1,23 @@
+{
+  "name": "iceoryx2",
+  "version": "0.8.1",
+  "port-version": 1,
+  "description": "Eclipse iceoryx2 C FFI and C++ bindings.",
+  "homepage": "https://github.com/eclipse-iceoryx/iceoryx2",
+  "license": "MIT OR Apache-2.0",
+  "supports": "linux & (x64 | arm64)",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-get-vars",
+      "host": true
+    }
+  ]
+}

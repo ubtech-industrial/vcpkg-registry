@@ -1,0 +1,17 @@
+{
+  "name": "cruzr-y1",
+  "version-semver": "0.1.0-alpha.1",
+  "dependencies": [
+    {
+      "name": "vcpkg-cmake",
+      "host": true
+    },
+    {
+      "name": "vcpkg-cmake-config",
+      "host": true
+    },
+    "rosa"
+  ],
+  "description": "cruzr-y1 SDK",
+  "supports": "linux & (x64 | arm64)"
+}

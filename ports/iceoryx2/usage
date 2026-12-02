@@ -1,0 +1,9 @@
+iceoryx2 provides CMake targets:
+
+  find_package(iceoryx2-c CONFIG REQUIRED)
+  find_package(iceoryx2-cxx CONFIG REQUIRED)
+
+  target_link_libraries(main PRIVATE iceoryx2-c::static-lib)
+  target_link_libraries(main PRIVATE iceoryx2-c::shared-lib)
+  target_link_libraries(main PRIVATE iceoryx2-cxx::static-lib-cxx)
+  target_link_libraries(main PRIVATE iceoryx2-cxx::shared-lib-cxx)
