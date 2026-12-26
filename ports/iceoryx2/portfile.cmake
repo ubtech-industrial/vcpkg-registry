@@ -1,4 +1,4 @@
-set(ICEORYX2_UPSTREAM_VERSION "0.8.1")
+set(ICEORYX2_UPSTREAM_VERSION "0.10.1")
 
 vcpkg_from_github(
   OUT_SOURCE_PATH
@@ -8,7 +8,7 @@ vcpkg_from_github(
   REF
   "v${ICEORYX2_UPSTREAM_VERSION}"
   SHA512
-  eedc22879e0742f6a551f69de9a4bd3e1a5e3e906aca2c31494b1154c54aa20437742b98ae33e94a07de8e13b1720410992e4e7aec6ed6f199c7ca9e8a8f2d77
+  c96ef6321a9c8e496ce1d6378a0e154b3f39265b2a2904b8c0440cd4146e2bbf59af5bf41ff7698565ed3b11499f0215c3945577f5e31352964012c4a612770c
   HEAD_REF
   main)
 
@@ -70,7 +70,9 @@ if(NOT RUST_TARGET_LIBSTD)
                 "Install it with: rustup target add ${RUST_TARGET}")
 endif()
 
-set(CARGO_TARGET_DIR "${CURRENT_BUILDTREES_DIR}/cargo-target")
+# Start with fresh Cargo outputs so a previous layout cannot supply stale headers.
+set(CARGO_TARGET_DIR "${CURRENT_BUILDTREES_DIR}/cargo-target-${TARGET_TRIPLET}")
+file(REMOVE_RECURSE "${CARGO_TARGET_DIR}")
 set(CARGO_ENV "CARGO_TARGET_DIR=${CARGO_TARGET_DIR}")
 
 # Let vcpkg's selected toolchain, not a hard-coded triplet name, provide the

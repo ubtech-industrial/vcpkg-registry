@@ -1,7 +1,7 @@
 {
   "name": "iceoryx2",
-  "version": "0.8.1",
-  "port-version": 2,
+  "version": "0.10.1",
+  "port-version": 0,
   "description": "Eclipse iceoryx2 C FFI and C++ bindings.",
   "homepage": "https://github.com/eclipse-iceoryx/iceoryx2",
   "license": "MIT OR Apache-2.0",
