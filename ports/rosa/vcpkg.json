@@ -1,6 +1,6 @@
 {
   "name": "rosa",
-  "version-semver": "0.1.0-alpha.1",
+  "version-semver": "0.2.0-alpha.1",
   "dependencies": [
     {
       "name": "vcpkg-cmake",
