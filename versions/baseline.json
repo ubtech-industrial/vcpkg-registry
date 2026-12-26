@@ -2,7 +2,7 @@
   "default": {
     "iceoryx2": {
       "baseline": "0.8.1",
-      "port-version": 1
+      "port-version": 2
     },
     "rosa": {
       "baseline": "0.2.0-alpha.1",

@@ -134,6 +134,19 @@ vcpkg_execute_required_process(
 
 set(RUST_BUILD_ARTIFACT_PATH "${CARGO_TARGET_DIR}/${RUST_TARGET}/release")
 
+# iceoryx2 0.8.1 derives its header output by walking up three levels from
+# OUT_DIR. Cargo 1.100 adds a directory level, so the headers land under
+# release/build while CMake still looks beside the Rust library.
+set(ICEORYX2_BINDINGS_DIR
+    "${RUST_BUILD_ARTIFACT_PATH}/iceoryx2-ffi-c-cbindgen")
+set(ICEORYX2_BUILD_BINDINGS_DIR
+    "${RUST_BUILD_ARTIFACT_PATH}/build/iceoryx2-ffi-c-cbindgen")
+set(ICEORYX2_BINDINGS_HEADER "include/iox2/iceoryx2.h")
+if(EXISTS "${ICEORYX2_BUILD_BINDINGS_DIR}/${ICEORYX2_BINDINGS_HEADER}")
+  file(COPY "${ICEORYX2_BUILD_BINDINGS_DIR}/include"
+       DESTINATION "${ICEORYX2_BINDINGS_DIR}")
+endif()
+
 vcpkg_cmake_configure(
   SOURCE_PATH
   "${SOURCE_PATH}"
